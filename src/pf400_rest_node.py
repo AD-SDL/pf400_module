@@ -758,6 +758,7 @@ class PF400Node(RestNode):
                 source_rotation_from_dict,
                 source_approach_height_offset,
                 source_height_limit,
+                _,
             ) = self._parse_location_representation(source)
             (
                 parsed_target,
@@ -765,6 +766,7 @@ class PF400Node(RestNode):
                 target_rotation_from_dict,
                 target_approach_height_offset,
                 target_height_limit,
+                _,
             ) = self._parse_location_representation(target)
         except Exception as e:
             return ActionFailed(
@@ -824,7 +826,7 @@ class PF400Node(RestNode):
                     if not lid_resource.attributes.get("lid", False):
                         failure = ActionFailed(
                             errors=[
-                                "Expected source resources child to be a lid, but 'lid' attribute is missing or False."
+                                "Expected sourcie resources child to be a lid, but 'lid' attribute is missing or False."
                             ]
                         )
 
@@ -867,6 +869,7 @@ class PF400Node(RestNode):
                 source_rotation_from_dict,
                 source_approach_height_offset,
                 source_height_limit,
+                _,
             ) = self._parse_location_representation(source)
             (
                 parsed_target,
@@ -874,6 +877,7 @@ class PF400Node(RestNode):
                 target_rotation_from_dict,
                 target_approach_height_offset,
                 target_height_limit,
+                _,
             ) = self._parse_location_representation(target)
         except Exception as e:
             return ActionFailed(

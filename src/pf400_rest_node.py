@@ -586,7 +586,7 @@ class PF400Node(RestNode):
             grab_offset=None,
         )
         if target_reach_error:
-            return ActionFailed(errors=[source_reach_error])
+            return ActionFailed(errors=[target_reach_error])
 
         transfer_result = self.pf400_interface.transfer(
             source=parsed_source,
@@ -978,7 +978,7 @@ class PF400Node(RestNode):
             grab_offset=None,
         )
         if target_reach_error:
-            return ActionFailed(errors=[source_reach_error])
+            return ActionFailed(errors=[target_reach_error])
 
         remove_lid_result = self.pf400_interface.remove_lid(
             source=parsed_source,
@@ -1111,7 +1111,7 @@ class PF400Node(RestNode):
             grab_offset=None,
         )
         if target_reach_error:
-            return ActionFailed(errors=[source_reach_error])
+            return ActionFailed(errors=[target_reach_error])
 
         replace_lid_result = self.pf400_interface.replace_lid(
             source=parsed_source,

@@ -175,7 +175,9 @@ class PF400:
         with self.command_lock:
             try:
                 if not self.robot_connection:
-                    self.connect()
+                    # Reopen only the sockets. connect() also configures the robot,
+                    # which sends commands under this lock and would wait on it forever.
+                    self._open_connections()
                 self.robot_connection.write((command + "\n").encode("ascii"))
                 response = (
                     self.robot_connection.read_until(b"\r\n")
@@ -210,7 +212,8 @@ class PF400:
         with self.status_lock:
             try:
                 if not self.status_connection:
-                    self.connect()
+                    # Reopen only the sockets; see send_command.
+                    self._open_connections()
                 self.status_connection.write((command + "\n").encode("ascii"))
                 response = (
                     self.status_connection.read_until(b"\r\n")

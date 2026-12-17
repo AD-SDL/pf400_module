@@ -20,6 +20,7 @@ parser.add_argument(
 parser.add_argument("-s", "--speed", default=0.01)
 args = parser.parse_args()
 robot = PF400(host=args.host, port=args.port)
+robot.connect()  # PF400() does no I/O; connect() opens and configures the arm
 move_speed = args.speed
 velocity = [0, 0, 0]
 lock = threading.Lock()

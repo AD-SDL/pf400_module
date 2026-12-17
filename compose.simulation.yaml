@@ -19,7 +19,9 @@ name: pf400_simulation
 services:
   pf400_sim:
     container_name: pf400_sim
-    image: ghcr.io/ad-sdl/pf400_module
+    # Its own tag, so building this file can never replace the untagged (:latest)
+    # image that the real nodes run.
+    image: ghcr.io/ad-sdl/pf400_module:sim-local
     network_mode: host
     environment:
       - USER_ID=${USER_ID:-1000}
@@ -40,9 +42,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      tags:
-        - ghcr.io/ad-sdl/pf400_module:latest
-        - ghcr.io/ad-sdl/pf400_module:dev
     command: python -m pf400_rest_node
     volumes:
       - ./settings.yaml:/home/madsci/settings.yaml
